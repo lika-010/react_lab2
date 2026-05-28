@@ -1,6 +1,6 @@
 
 import profilePic from '../assets/profile.jpg';
-import StemBuilding from '../assets/stem.jpeg'
+import SchoolBuilding from '../assets/school.jpg';
 
 export default function HomePage() {
   return (
@@ -14,7 +14,7 @@ export default function HomePage() {
         />
         <div className='space-y-4'>
           <h1 className="text-4xl md:text-5xl font-bold ">
-            Welcome to My React Site
+            Welcome to React Sang Tith Phalika
           </h1>
           <p className="text-lg md:text-xl ">
             Hello! I'm learning <span className="font-semibold text-blue-600">React</span>.
@@ -23,8 +23,8 @@ export default function HomePage() {
       </section>
 
       <img 
-          src={StemBuilding}
-          alt="StemBuilding"
+          src={SchoolBuilding}
+          alt="SchoolBuilding"
           className="max-w-3xl"
       />
 
