@@ -1,26 +1,48 @@
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
+
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import HomePage from "./pages/HomePage.jsx";
-import LoginPage from "./pages/LoginPage.jsx";
-import RegisterPage from "./pages/RegisterPage.jsx";
-import DashboardPage from "./pages/DashboardPage.jsx";
+
+import HomePage from "./pages/HomePage";
+import LoginPage from "./pages/LoginPage";
+import RegisterPage from "./pages/RegisterPage";
+import DashboardPage from "./pages/DashboardPage";
+import StudentPage from "./pages/StudentPage";
+import AnalyticsPage from "./pages/AnalyticsPage";
+import UsersPage from "./pages/UsersPage";
+import SettingsPage from "./pages/SettingsPage";
 
 function ProtectedRoute({ children }) {
   const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
-  return isLoggedIn ? children : <Navigate to="/login" />;
+  return isLoggedIn ? children : <Navigate to="/login" replace />;
 }
 
 function App() {
+  const location = useLocation();
+
+  // Hide Navbar/Footer on dashboard pages
+  const dashboardRoutes = [
+    "/dashboard",
+    "/students",
+    "/analytics",
+    "/users",
+    "/settings",
+  ];
+
+  const isDashboard = dashboardRoutes.includes(location.pathname);
+
   return (
     <div className="flex flex-col min-h-screen">
-      <Navbar />
+      {!isDashboard && <Navbar />}
 
-      <main className="flex-1 flex flex-col">
+      <main className="flex-1">
         <Routes>
           <Route path="/" element={<HomePage />} />
+
           <Route path="/register" element={<RegisterPage />} />
+
           <Route path="/login" element={<LoginPage />} />
+
           <Route
             path="/dashboard"
             element={
@@ -29,10 +51,49 @@ function App() {
               </ProtectedRoute>
             }
           />
+
+          <Route
+            path="/students"
+            element={
+              <ProtectedRoute>
+                <StudentPage />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Optional: placeholder pages */}
+          <Route
+            path="/analytics"
+            element={
+              <ProtectedRoute>
+                <AnalyticsPage />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/users"
+            element={
+              <ProtectedRoute>
+                <UsersPage />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/settings"
+            element={
+              <ProtectedRoute>
+                <SettingsPage />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
 
-      <Footer />
+      {!isDashboard && <Footer />}
     </div>
   );
 }
